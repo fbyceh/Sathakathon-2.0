@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { FaBars, FaTimes } from "react-icons/fa";
-import logo from "../assets/SpritathonLogo.png"; // replace with your logo
+import logo from "../assets/sathak-logo.png"; // replace with your logo
 
 import "../index.css"; // make sure Google Font is imported in index.css
 
@@ -16,7 +16,7 @@ const HeaderSection = () => {
       <div className="flex items-center justify-between px-4 md:px-8 h-16">
         {/* Logo */}
         <div className="flex items-center">
-          <img src={logo} alt="Logo" className="h-12 w-auto" />
+          <img src={logo} alt="Logo" className="h-14 w-22" />
         </div>
 
         {/* Desktop Menu */}
