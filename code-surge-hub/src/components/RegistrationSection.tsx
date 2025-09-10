@@ -10,6 +10,7 @@ import { useToast } from '@/hooks/use-toast';
 
 const RegistrationSection = () => {
   const { toast } = useToast();
+
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -21,17 +22,63 @@ const RegistrationSection = () => {
     dietary: ''
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  // const handleSubmit = (e: React.FormEvent) => {
+  //   e.preventDefault();
+  //   toast({
+  //     title: "Registration Successful!",
+  //     description: "Welcome to Sathakathon 2.0! Check your email for next steps.",
+  //   });
+  // };
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    toast({
-      title: "Registration Successful!",
-      description: "Welcome to Sathakathon 2.0! Check your email for next steps.",
-    });
+
+    try {
+      const response = await fetch("http://localhost:5000/api/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+
+      if (response.ok) {
+        toast({
+          title: "Registration Successful!",
+          description: "Your details are saved. Welcome to Sathakathon 2.0!",
+        });
+
+        // Reset form after success
+        setFormData({
+          name: "",
+          email: "",
+          phone: "",
+          university: "",
+          experience: "",
+          teamPreference: "",
+          interests: "",
+          dietary: "",
+        });
+      } else {
+        const errorData = await response.json();
+        toast({
+          title: "Error",
+          description: errorData.error || "Something went wrong.",
+        });
+      }
+    } catch (error) {
+      console.error(error);
+      toast({
+        title: "Network Error",
+        description: "Could not connect to the server.",
+      });
+    }
   };
+
 
   const handleInputChange = (field: string, value: string) => {
     setFormData(prev => ({ ...prev, [field]: value }));
   };
+
+
+
 
   return (
     <section className="py-20 bg-gray-50">
